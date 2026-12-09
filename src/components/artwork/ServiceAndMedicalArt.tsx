@@ -1,5 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ServiceArtworkKey } from '../../types/clinic';
+import vetElenaImg from '../../assets/images/vet_doctor_elena_1796842610840.jpg';
+import vetMarcusImg from '../../assets/images/vet_doctor_marcus_1796842611263.jpg';
+import vetAmaraImg from '../../assets/images/vet_doctor_amara_1796842610884.jpg';
+import facilityDiagnosticImg from '../../assets/images/facility_diagnostic_suite_1796842609916.jpg';
 
 export const ServiceIllustration: React.FC<{ variant: ServiceArtworkKey; className?: string }> = ({
   variant,
@@ -125,10 +129,41 @@ export const ServiceIllustration: React.FC<{ variant: ServiceArtworkKey; classNa
   }
 };
 
+const DOCTOR_PHOTOS: Partial<Record<'elena' | 'marcus' | 'amara' | 'julian', { src: string; alt: string }>> = {
+  elena: {
+    src: vetElenaImg,
+    alt: 'Portrait of Dr. Elena Vance, Medical Director and Internal Medicine Specialist',
+  },
+  marcus: {
+    src: vetMarcusImg,
+    alt: 'Portrait of Dr. Marcus Chen, Lead Veterinary Surgeon',
+  },
+  amara: {
+    src: vetAmaraImg,
+    alt: 'Portrait of Dr. Amara Patel holding a calm tabby cat',
+  },
+};
+
 export const DoctorEditorialPortrait: React.FC<{
   variant: 'elena' | 'marcus' | 'amara' | 'julian';
   tone: 'aqua' | 'lavender' | 'coral' | 'mist';
 }> = ({ variant, tone }) => {
+  const [imgFailed, setImgFailed] = useState(false);
+  const photo = DOCTOR_PHOTOS[variant];
+
+  if (photo && !imgFailed) {
+    return (
+      <img
+        src={photo.src}
+        alt={photo.alt}
+        referrerPolicy="no-referrer"
+        loading="lazy"
+        onError={() => setImgFailed(true)}
+        className="w-full h-full object-cover object-top"
+      />
+    );
+  }
+
   const bgMap = {
     aqua: '#DCEFEB',
     lavender: '#E5E1F8',
@@ -233,6 +268,21 @@ export const DoctorEditorialPortrait: React.FC<{
 export const FacilityArchitecturalArt: React.FC<{
   variant: 'reception' | 'diagnostics' | 'consult' | 'surgery' | 'recovery' | 'feline';
 }> = ({ variant }) => {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  if (variant === 'diagnostics' && !imgFailed) {
+    return (
+      <img
+        src={facilityDiagnosticImg}
+        alt="Modern veterinary diagnostic imaging and ultrasound suite with pale aqua walls and oak cabinetry"
+        referrerPolicy="no-referrer"
+        loading="lazy"
+        onError={() => setImgFailed(true)}
+        className="w-full h-full object-cover object-center"
+      />
+    );
+  }
+
   const palette = {
     reception: { bg: '#DCEFEB', accent: '#123F46', highlight: '#D6E98B', soft: '#FAFAF6' },
     diagnostics: { bg: '#123F46', accent: '#DCEFEB', highlight: '#B9B2E8', soft: '#1C5660' },
